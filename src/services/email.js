@@ -52,3 +52,18 @@ module.exports.sendEmail = (email, otp) => {
     text: `Your OTP is ${otp}. It is valid for 10 minutes. Do not share it with anyone. - Vidyamandir Classes`,
   })
 }
+
+// Already-rendered HTML email (see src/email-templates), from the same sender
+// as the OTP mail. With several recipients, isMultiple sends each one their
+// own copy so addresses aren't exposed to each other.
+module.exports.sendHtmlEmail = ({ to, subject, html, text }) => {
+  const senderEmail = process.env.SENDGRID_SENDER_EMAIL || 'mailer@online.codingblocks.com'
+  const senderName = process.env.SENDGRID_SENDER_NAME || 'Vidyamandir Classes'
+  return sg.send({
+    from: `${senderName} <${senderEmail}>`,
+    to,
+    subject,
+    html,
+    text,
+  }, Array.isArray(to) && to.length > 1)
+}

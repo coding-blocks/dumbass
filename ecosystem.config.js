@@ -18,6 +18,7 @@ module.exports = {
         TWO_FACTOR_NAMESPACE: process.env.TWO_FACTOR_NAMESPACE,
         TWO_FACTOR_SECRET: process.env.TWO_FACTOR_SECRET,
         SENTRY_DSN: process.env.SENTRY_DSN,
+        EMAIL_API_KEY: process.env.EMAIL_API_KEY,
       },
       instances: 1,
       autorestart: true,
