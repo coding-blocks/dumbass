@@ -1,0 +1,33 @@
+<p style="margin:0 0 12px;">Hello {{teacherName}},</p>
+<p style="margin:0 0 20px;">
+  You have <strong>{{totalPending}} unresolved doubt(s)</strong> from your batches on DoubtHub.
+  Open a doubt to answer it, then mark it <strong>Resolve</strong> (or verify a correct reply) so it leaves this list.
+</p>
+
+{{#batches}}
+<h3 style="margin:20px 0 8px;font-size:15px;color:#1e3a8a;">{{name}} &middot; {{count}} pending</h3>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e5e7eb;border-radius:6px;font-size:13px;">
+  {{#threads}}
+  <tr>
+    <td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;">
+      <a href="{{url}}" style="color:#111827;font-weight:bold;text-decoration:none;">{{title}}</a>
+      <div style="color:#6b7280;font-size:12px;margin-top:2px;">
+        {{subject}}{{#topic}} &rsaquo; {{topic}}{{/topic}} &middot; {{studentName}} &middot; {{age}}
+      </div>
+    </td>
+    <td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;text-align:right;white-space:nowrap;">
+      <a href="{{url}}" style="color:#1e3a8a;font-size:12px;">Answer &rarr;</a>
+    </td>
+  </tr>
+  {{/threads}}
+</table>
+{{#moreCount}}<p style="margin:6px 0 0;color:#6b7280;font-size:12px;">+ {{moreCount}} more in this batch on DoubtHub.</p>{{/moreCount}}
+{{/batches}}
+
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:24px;">
+  <tr>
+    <td style="background:#1e3a8a;border-radius:6px;">
+      <a href="{{doubthubUrl}}" style="display:inline-block;padding:10px 18px;color:#ffffff;text-decoration:none;font-weight:bold;">Open DoubtHub</a>
+    </td>
+  </tr>
+</table>

@@ -1,0 +1,37 @@
+<p style="margin:0 0 12px;">Hello {{recipientName}},</p>
+<p style="margin:0 0 16px;">
+  A message from a student at your center was flagged by DoubtHub's language check.
+  {{#isHidden}}It is <strong>hidden from students</strong> until someone reviews it.{{/isHidden}}
+  Please verify it and <strong>Publish</strong> (it was fine) or <strong>Unpublish</strong> (keep it removed).
+</p>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e5e7eb;border-radius:6px;margin:0 0 16px;font-size:13px;">
+  <tr><td style="padding:8px 12px;color:#6b7280;width:120px;">Student</td><td style="padding:8px 12px;font-weight:bold;">{{studentName}}</td></tr>
+  <tr style="background:#f9fafb;"><td style="padding:8px 12px;color:#6b7280;">Roll No.</td><td style="padding:8px 12px;font-weight:bold;">{{rollNumber}}</td></tr>
+  <tr><td style="padding:8px 12px;color:#6b7280;">Center</td><td style="padding:8px 12px;">{{center}}</td></tr>
+  <tr style="background:#f9fafb;"><td style="padding:8px 12px;color:#6b7280;">Course</td><td style="padding:8px 12px;">{{course}}</td></tr>
+  <tr><td style="padding:8px 12px;color:#6b7280;">Batch</td><td style="padding:8px 12px;">{{batch}}</td></tr>
+  <tr style="background:#f9fafb;"><td style="padding:8px 12px;color:#6b7280;">Subject</td><td style="padding:8px 12px;">{{subject}}</td></tr>
+  <tr><td style="padding:8px 12px;color:#6b7280;">Topic</td><td style="padding:8px 12px;">{{topic}}</td></tr>
+  {{#threadTitle}}<tr style="background:#f9fafb;"><td style="padding:8px 12px;color:#6b7280;">Thread</td><td style="padding:8px 12px;">{{threadTitle}}</td></tr>{{/threadTitle}}
+  <tr><td style="padding:8px 12px;color:#6b7280;">Flagged at</td><td style="padding:8px 12px;">{{flaggedAt}}</td></tr>
+  <tr style="background:#f9fafb;"><td style="padding:8px 12px;color:#6b7280;">Severity</td><td style="padding:8px 12px;">{{severity}}{{#categories}} &middot; {{categories}}{{/categories}}</td></tr>
+</table>
+
+<p style="margin:0 0 6px;color:#6b7280;font-size:12px;text-transform:uppercase;letter-spacing:0.05em;">Message</p>
+<div style="border-left:4px solid #dc2626;background:#fef2f2;padding:12px 14px;margin:0 0 12px;white-space:pre-wrap;word-break:break-word;">{{message}}</div>
+
+<p style="margin:0 0 20px;font-size:13px;"><strong>Why it was flagged:</strong> {{reason}}</p>
+
+<table role="presentation" cellpadding="0" cellspacing="0">
+  <tr>
+    <td style="background:#1e3a8a;border-radius:6px;">
+      <a href="{{reviewUrl}}" style="display:inline-block;padding:10px 18px;color:#ffffff;text-decoration:none;font-weight:bold;">Review flagged messages</a>
+    </td>
+    {{#threadUrl}}
+    <td style="padding-left:12px;">
+      <a href="{{threadUrl}}" style="color:#1e3a8a;">Open thread</a>
+    </td>
+    {{/threadUrl}}
+  </tr>
+</table>
